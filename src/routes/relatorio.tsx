@@ -49,6 +49,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TableFooter,
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { montaDespesasUnificadas } from "@/lib/despesas-unificadas";
@@ -369,6 +370,17 @@ function RelatorioPage() {
   };
 
   const margem = r.faturamento ? (r.lucro / r.faturamento) * 100 : 0;
+  const totaisMes = r.porMes.reduce(
+    (t, m) => ({
+      corridas: t.corridas + m.corridas,
+      fat: t.fat + m.fat,
+      comb: t.comb + m.comb,
+      desp: t.desp + m.desp,
+      manut: t.manut + m.manut,
+      lucro: t.lucro + m.lucro,
+    }),
+    { corridas: 0, fat: 0, comb: 0, desp: 0, manut: 0, lucro: 0 },
+  );
 
   // Lançamentos que formam o valor de cada card da aba Geral.
   // "custos" usa a lista unificada (sem duplicar manutenção lançada como
@@ -711,6 +723,31 @@ function RelatorioPage() {
                     </TableRow>
                   )}
                 </TableBody>
+                {r.porMes.length > 0 && (
+                  <TableFooter>
+                    <TableRow>
+                      <TableCell className="whitespace-nowrap text-[10px] font-semibold sm:text-xs">Total</TableCell>
+                      <TableCell className="num whitespace-nowrap text-right text-[10px] font-semibold sm:text-xs">
+                        {totaisMes.corridas || "—"}
+                      </TableCell>
+                      <TableCell className="num whitespace-nowrap text-right text-[10px] font-semibold text-success sm:text-xs">
+                        {brl(totaisMes.fat)}
+                      </TableCell>
+                      <TableCell className="num whitespace-nowrap text-right text-[10px] font-semibold sm:text-xs">
+                        {brl(totaisMes.comb)}
+                      </TableCell>
+                      <TableCell className="num whitespace-nowrap text-right text-[10px] font-semibold sm:text-xs">
+                        {brl(totaisMes.desp)}
+                      </TableCell>
+                      <TableCell className="num whitespace-nowrap text-right text-[10px] font-semibold sm:text-xs">
+                        {brl(totaisMes.manut)}
+                      </TableCell>
+                      <TableCell className={`num whitespace-nowrap text-right text-[10px] font-bold sm:text-xs ${totaisMes.lucro >= 0 ? "text-success" : "text-destructive"}`}>
+                        {brl(totaisMes.lucro)}
+                      </TableCell>
+                    </TableRow>
+                  </TableFooter>
+                )}
               </Table>
             </div>
           </SectionCard>
