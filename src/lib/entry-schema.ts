@@ -131,7 +131,7 @@ export const CAMPOS: Record<Tipo, Campo[]> = {
 
     { key: "data", label: "Data", tipo: "date", obrigatorio: true },
     { key: "aplicativo", label: "Aplicativo", tipo: "text", obrigatorio: true, sugestoes: "plataforma" },
-    { key: "valor", label: "Valor faturado a receber (R$)", tipo: "money", obrigatorio: true },
+    { key: "valor", label: "Valor a receber (R$)", tipo: "money", obrigatorio: true },
     { key: "forma", label: "Forma de recebimento", tipo: "select", opcoes: FORMAS_RECEBIMENTO },
     {
       key: "temTaxa",
